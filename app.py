@@ -38,6 +38,9 @@ def api_ask():
     result = respond(str(data.get("question", "")))
     return jsonify(result), 200 if result["ok"] else 400
 
+@app.get("/about")
+def about():
+    return "<h1>About</h1><p>Built by Vijayashree R.</p>"
 
 @app.get("/health")
 def health():
