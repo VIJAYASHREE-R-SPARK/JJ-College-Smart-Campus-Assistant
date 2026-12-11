@@ -17,6 +17,7 @@
   </form>
   {% if result %}
   <section class="reply {{ result.mode }}">
+    <p>You asked: {{ question }}</p>
     <p>{{ result.answer }}</p>
     {% if result.source %}
     <p class="source">Source: FAQ section "{{ result.source }}"</p>
