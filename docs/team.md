@@ -1,11 +1,11 @@
 # Team
 
-| Role          | Name | What this person does                          |
-|---------------|------|------------------------------------------------|
-| Product owner |      | Speaks for users, decides what to build        |
-| Developer     |      | Builds one unit at a time                      |
-| Reviewer      |      | Reads every change before it is saved          |
-| Tester        |      | Runs the pass tests and records results        |
-| Operator      |      | Deploys, watches logs and fixes problems       |
+| Role          | Name        | What this person does |
+|---------------|-------------|-----------------------|
+| Product owner | Vijayashree | Speaks for users and decides what to build |
+| Developer     | Vijayashree | Builds one unit at a time |
+| Reviewer      | Vijayashree | Reviews every change before it is saved |
+| Tester        | Vijayashree | Runs tests and records results |
+| Operator      | Vijayashree | Deploys, monitors logs and fixes problems |
 
-Pairs: one person holds two or three roles. Swap roles every week.
+Pairs: Working individually. One person handles all five roles.
