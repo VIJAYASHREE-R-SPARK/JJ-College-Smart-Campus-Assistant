@@ -34,4 +34,9 @@
 - Key kept in an environment variable on the server.
 - No database: the app stores no student data.
 
+## Fallback Handling
+- If no FAQ section is found, return the unknown response without calling AI.
+- If AI is unavailable or the request limit is reached, display the original FAQ text.
+- If the question is empty or too long, return a validation message.
+
 Approved by: ____________   Date: ______
