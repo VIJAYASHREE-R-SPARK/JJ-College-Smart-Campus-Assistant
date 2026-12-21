@@ -6,6 +6,10 @@ The application helps students find information about college departments, campu
 
 ## Live Demo
 
+## Application Screenshot
+
+![JJ College Smart Campus Assistant](docs/screen.png)
+
 **Try the application:**  
 https://jj-college-smart-campus-assistant.onrender.com/
 
