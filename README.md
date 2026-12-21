@@ -1,6 +1,13 @@
-# JJ College Smart Campus Assistant
+﻿# JJ College Smart Campus Assistant
 
 A Python-based college information assistant developed for JJ College of Engineering and Technology. It helps students find information about departments, campus facilities, laboratories, placement training, college timings and more.
+
+
+## Live Demo
+
+Try the deployed application here:
+
+https://jj-college-smart-campus-assistant.onrender.com/
 
 ## Features
 
@@ -27,29 +34,29 @@ A Python-based college information assistant developed for JJ College of Enginee
 
 ```text
 college-faq-helper/
-│
-├── data/
-│   └── faq.md
-│
-├── docs/
-├── static/
-├── templates/
-├── tests/
-├── .github/
-│
-├── app.py
-├── service.py
-├── faq.py
-├── ai.py
-├── limiter.py
-├── rules_bot.py
-├── rules_bot_backup.py
-├── faq_reader.py
-│
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
+â”‚
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ faq.md
+â”‚
+â”œâ”€â”€ docs/
+â”œâ”€â”€ static/
+â”œâ”€â”€ templates/
+â”œâ”€â”€ tests/
+â”œâ”€â”€ .github/
+â”‚
+â”œâ”€â”€ app.py
+â”œâ”€â”€ service.py
+â”œâ”€â”€ faq.py
+â”œâ”€â”€ ai.py
+â”œâ”€â”€ limiter.py
+â”œâ”€â”€ rules_bot.py
+â”œâ”€â”€ rules_bot_backup.py
+â”œâ”€â”€ faq_reader.py
+â”‚
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ .gitignore
+â””â”€â”€ README.md
 ```
 
 ## Run the Command-Line Chatbot
@@ -98,9 +105,9 @@ The application can still provide FAQ-based answers when AI is unavailable.
 
 ## API Endpoints
 
-- `/` – Main chatbot interface.
-- `/api/ask` – Accepts questions through a JSON API.
-- `/health` – Application health check.
+- `/` â€“ Main chatbot interface.
+- `/api/ask` â€“ Accepts questions through a JSON API.
+- `/health` â€“ Application health check.
 
 ## Run Tests
 
