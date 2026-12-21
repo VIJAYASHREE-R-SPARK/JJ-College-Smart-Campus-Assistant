@@ -30,3 +30,11 @@ def test_unrelated_question():
 
 def test_fee_payment():
     assert title_for("How do I pay my fee?") == "Fee Payment"
+
+
+def test_drone_lab():
+    assert title_for("Where is the Drone Lab?") == "Drone Lab"
+
+
+def test_robotics_lab():
+    assert title_for("What is available in the Robotics Lab?") == "Robotics Lab"

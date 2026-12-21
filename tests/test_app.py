@@ -104,3 +104,9 @@ def test_wrong_json_is_refused(client):
 def test_limit():
     limiter = Limiter(limit=2, seconds=60)
     assert [limiter.allow() for _ in range(3)] == [True, True, False]
+
+
+def test_drone_lab_question(client):
+    data = ask(client, "Where is the Drone Lab?").get_json()
+    assert data["source"] == "Drone Lab"
+    assert data["mode"] == "faq"

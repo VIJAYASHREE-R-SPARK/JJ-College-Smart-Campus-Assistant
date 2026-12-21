@@ -1,24 +1,41 @@
 ﻿# JJ College Smart Campus Assistant
 
-A Python-based college information assistant developed for JJ College of Engineering and Technology. It helps students find information about departments, campus facilities, laboratories, placement training, college timings and more.
+A Python-based college information assistant developed for JJ College of Engineering and Technology.
 
+The application helps students find information about college departments, campus facilities, laboratories, placement training, examinations, library timings, hostel rules, transport and more.
 
 ## Live Demo
 
-Try the deployed application here:
-
+**Try the application:**  
 https://jj-college-smart-campus-assistant.onrender.com/
+
+*Note: The free hosting service may sleep when unused. The first visit can take about a minute.*
 
 ## Features
 
 - Answers questions using college FAQ information.
-- Provides information about departments and campus facilities.
-- Includes details about the Robotics Lab, Drone Lab and D2P Lab.
-- Supports a basic command-line chatbot.
-- Provides a Flask-based web interface.
-- Uses optional AI integration to generate simple answers from relevant FAQ information.
-- Falls back to the original FAQ answer if AI is unavailable.
-- Provides a response when the requested information is not available.
+- Displays the FAQ section used for each answer.
+- Provides a fixed response when information is unavailable.
+- Supports optional Google Gemini AI integration.
+- Falls back to FAQ text when AI is unavailable.
+- Includes a 300-character question limit.
+- Includes request-rate limiting.
+- Provides a Flask web interface.
+- Includes a separate command-line chatbot.
+- Provides a health-check endpoint.
+
+## How It Works
+
+1. A student enters a question through the web interface.
+2. The Flask application receives the question.
+3. The FAQ search identifies a relevant section.
+4. Optional AI integration generates a short answer using the relevant FAQ information.
+5. If AI is unavailable, the application displays the FAQ text.
+6. If no relevant information is found, the application returns a fixed unknown response.
+
+**Application flow:**
+
+Browser → Flask → FAQ Search → Optional AI → Answer
 
 ## Technologies Used
 
@@ -26,99 +43,164 @@ https://jj-college-smart-campus-assistant.onrender.com/
 - Flask
 - HTML
 - CSS
-- Requests
 - Google Gemini API (optional)
+- Requests
 - Pytest
+- Git and GitHub
+- Render
 
 ## Project Structure
 
 ```text
 college-faq-helper/
-â”‚
-â”œâ”€â”€ data/
-â”‚   â””â”€â”€ faq.md
-â”‚
-â”œâ”€â”€ docs/
-â”œâ”€â”€ static/
-â”œâ”€â”€ templates/
-â”œâ”€â”€ tests/
-â”œâ”€â”€ .github/
-â”‚
-â”œâ”€â”€ app.py
-â”œâ”€â”€ service.py
-â”œâ”€â”€ faq.py
-â”œâ”€â”€ ai.py
-â”œâ”€â”€ limiter.py
-â”œâ”€â”€ rules_bot.py
-â”œâ”€â”€ rules_bot_backup.py
-â”œâ”€â”€ faq_reader.py
-â”‚
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ .env.example
-â”œâ”€â”€ .gitignore
-â””â”€â”€ README.md
+│
+├── data/
+│   └── faq.md
+│
+├── docs/
+│   ├── ai-use.md
+│   ├── design.md
+│   ├── intent.md
+│   ├── operations.md
+│   ├── requirements.md
+│   ├── team.md
+│   ├── test-report.md
+│   └── units.md
+│
+├── static/
+├── templates/
+│   └── index.html
+│
+├── tests/
+│   ├── test_app.py
+│   └── test_faq.py
+│
+├── .github/
+├── app.py
+├── service.py
+├── faq.py
+├── ai.py
+├── limiter.py
+├── rules_bot.py
+├── requirements.txt
+├── .env.example
+└── README.md
 ```
 
-## Run the Command-Line Chatbot
+## Run the Project Locally
 
-Activate your virtual environment and run:
+### 1. Clone the repository
 
 ```bash
-python rules_bot.py
+git clone https://github.com/VIJAYASHREE-R-SPARK/JJ-College-Smart-Campus-Assistant.git
 ```
 
-Type `help` to see available topics.
+### 2. Open the project folder
 
-Type `bye` to exit.
+```bash
+cd JJ-College-Smart-Campus-Assistant
+```
 
-## Run the Flask Web Application
+### 3. Create a virtual environment
 
-Install the dependencies:
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the environment
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Start the application:
+### 6. Start the application
 
 ```bash
 python app.py
 ```
 
-Open your browser and visit:
+Open your browser:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## AI Configuration (Optional)
+## Optional AI Configuration
 
-To enable AI-generated responses:
+The application supports optional Google Gemini AI integration.
 
 1. Copy `.env.example` to `.env`.
-2. Add your Gemini API key to the `GEMINI_API_KEY` field.
-3. Save the file and restart the application.
+2. Add your own Gemini API key to the appropriate environment variable.
+3. Restart the application.
 
-Never upload your actual `.env` file or API keys to GitHub.
+**Security:** Never upload `.env` or API keys to GitHub.
 
 The application can still provide FAQ-based answers when AI is unavailable.
 
 ## API Endpoints
 
-- `/` â€“ Main chatbot interface.
-- `/api/ask` â€“ Accepts questions through a JSON API.
-- `/health` â€“ Application health check.
+| Endpoint | Purpose |
+|---|---|
+| `/` | Main chatbot webpage |
+| `/api/ask` | Accepts questions through a JSON API |
+| `/health` | Checks application health |
 
-## Run Tests
+## Testing
+
+Run the automated tests:
 
 ```bash
 python -m pytest -q
 ```
 
-## Project Objective
+Latest verified result:
 
-The objective is to make college-related information easily accessible to students through a simple and user-friendly chatbot.
+**22 tests passed.**
 
-## Developer
+The tests cover FAQ searching, API responses, input validation, AI fallback, unknown questions and request limits.
 
-Developed as a Python learning and practical application project for JJ College of Engineering and Technology.
+## Documentation
+
+Additional project documentation is available in the `docs/` folder:
+
+- Project requirements
+- Project design
+- Project intent
+- Testing report
+- Operations documentation
+- AI usage log
+- Team documentation
+
+## Limitations
+
+- The FAQ does not contain detailed information about every department.
+- Word matching may select an incorrect section for unusual questions.
+- AI-generated answers may require verification.
+- The application cannot answer questions that are not covered by its FAQ.
+- The request limit is shared by visitors.
+
+## My Contribution
+
+I developed this project as part of a guided AI project-building learning journey.
+
+My work included developing the Flask application, maintaining college FAQ information, implementing FAQ search and optional AI integration, creating automated tests, documenting project requirements and operations, and testing the application.
+
+I also worked on improving the application's reliability through FAQ fallback, input validation and error handling.
+
+## AI Usage
+
+AI tools were used for learning, code explanations, development guidance and documentation support.
+
+The suggestions were reviewed against the project code and tested before being incorporated.
+
+See [AI Usage Log](docs/ai-use.md).
+
+**Project principle: AI proposes, people decide. We can explain every file we submit.**
