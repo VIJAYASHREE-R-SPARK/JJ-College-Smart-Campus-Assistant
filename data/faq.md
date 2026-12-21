@@ -26,7 +26,7 @@ are located on the ground floor of Admin Block.
 ## Examination Cell
 The Examination Cell is located on the first floor of Admin Block.
 
-## Opening hours
+## Library Location and Timings
 The Library is located on the ground floor of Admin Block.
 
 Sample timings: The library is open Monday to Saturday from 8:30 am to 6:00 pm.
