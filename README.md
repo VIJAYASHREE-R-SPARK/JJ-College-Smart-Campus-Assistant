@@ -61,12 +61,15 @@ Browser → Flask → FAQ Search → Optional AI → Answer
 ```text
 college-faq-helper/
 │
+├── .github/
+│
 ├── data/
 │   └── faq.md
 │
 ├── docs/
 │   ├── ai-use.md
 │   ├── design.md
+│   ├── image.png
 │   ├── intent.md
 │   ├── operations.md
 │   ├── requirements.md
@@ -75,6 +78,10 @@ college-faq-helper/
 │   └── units.md
 │
 ├── static/
+│   ├── app.js
+│   ├── campus-mascot.png
+│   └── style.css
+│
 ├── templates/
 │   └── index.html
 │
@@ -82,18 +89,16 @@ college-faq-helper/
 │   ├── test_app.py
 │   └── test_faq.py
 │
-├── .github/
-├── app.py
-├── service.py
-├── faq.py
-├── ai.py
-├── limiter.py
-├── rules_bot.py
-├── requirements.txt
 ├── .env.example
+├── app.py
+├── ai.py
+├── faq.py
+├── limiter.py
+├── requirements.txt
+├── rules_bot.py
+├── service.py
 └── README.md
 ```
-
 ## Run the Project Locally
 
 ### 1. Clone the repository
