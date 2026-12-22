@@ -38,3 +38,27 @@ def test_drone_lab():
 
 def test_robotics_lab():
     assert title_for("What is available in the Robotics Lab?") == "Robotics Lab"
+
+
+def test_tamil_library_question():
+    assert title_for("நூலகம் எங்கே உள்ளது?") == "Library Location and Timings"
+
+
+def test_tamil_attendance_question():
+    assert title_for("வருகைப்பதிவு எவ்வளவு வேண்டும்?") == "Attendance Rule"
+
+
+def test_tamil_hall_ticket_question():
+    assert title_for("ஹால் டிக்கெட் எப்படி பெறுவது?") == "Exam Hall Ticket"
+
+
+def test_tamil_drone_lab_question():
+    assert title_for("ட்ரோன் ஆய்வகம் எங்கே உள்ளது?") == "Drone Lab"   
+
+
+def test_tamil_bus_facilities_question():
+    assert title_for("பேருந்து வசதி உள்ளதா?") == "College Bus Facilities" 
+
+
+def test_tamil_canteen_question():
+    assert title_for("கேண்டின் எங்கே உள்ளது") == "Cafeteria and Canteen"    

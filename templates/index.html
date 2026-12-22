@@ -1,35 +1,146 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JJ College Smart Campus Assistant</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JJ College Smart Campus Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 <main>
-  <h1>JJ College Smart Campus Assistant</h1>
-  <p>Ask about the library, exams, attendance, bus pass, hostel or certificates.</p>
-  <form method="post">
-    <label for="question">Your question</label>
-    <input id="question" name="question" value="{{ question }}" autofocus>
-    <button type="submit">Ask</button>
-  </form>
-  {% if result %}
-  <section class="reply {{ result.mode }}">
-    <p>You asked: {{ question }}</p>
-    <p>{{ result.answer }}</p>
-    {% if result.source %}
-    <p class="source">Source: FAQ section "{{ result.source }}"</p>
+    <header>
+        <p class="college-label">
+            JJ COLLEGE OF ENGINEERING AND TECHNOLOGY
+        </p>
+
+        <h1>Smart Campus Assistant</h1>
+
+        <p>
+            Your friendly campus information companion.
+            Ask about departments, labs, library, exams and more.
+        </p>
+    </header>
+
+    <div class="assistant-layout">
+
+        <!-- Question Form -->
+        <form method="post" id="question-form">
+
+            <label for="language">Choose your language</label>
+
+            <select id="language" name="language">
+                <option value="en"
+                    {% if language == "en" %}selected{% endif %}>
+                    English
+                </option>
+
+                <option value="ta"
+                    {% if language == "ta" %}selected{% endif %}>
+                    &#2980;&#2990;&#3007;&#2996;&#3021; (Tamil)
+                </option>
+            </select>
+
+            <label for="question">Your question</label>
+
+            <input
+                id="question"
+                name="question"
+                value="{{ question }}"
+                placeholder="Type your campus question..."
+                maxlength="300"
+                required
+            >
+
+            <div class="voice-controls">
+                <button type="button" id="mic-button">
+                    Speak your question
+                </button>
+
+                <p id="voice-status" aria-live="polite">
+                    You can type or speak your question.
+                </p>
+            </div>
+
+            <button type="submit" id="ask-button">
+                Ask Question
+            </button>
+
+        </form>
+
+        <!-- Cute Campus Assistant -->
+        <aside class="assistant-card"
+               aria-label="Cute campus assistant">
+
+            <div class="assistant-message">
+                Hi! How can I help you?
+            </div>
+
+            <img
+                src="{{ url_for('static', filename='campus-mascot.png') }}"
+                alt="Cute student assistant holding books"
+                class="campus-mascot"
+            >
+
+            <p class="assistant-caption">
+                Your friendly campus guide
+            </p>
+
+        </aside>
+
+    </div>
+
+    <!-- Answer Section -->
+    {% if result %}
+    <section class="reply {{ result.mode }}">
+
+        <h2>Answer</h2>
+
+        <p class="question-display">
+            You asked: {{ question }}
+        </p>
+
+        <p id="answer-text">{{ result.answer }}</p>
+
+        {% if result.source %}
+        <p class="source">
+            Source: FAQ section "{{ result.source }}"
+        </p>
+        {% endif %}
+
+        {% if result.mode == "ai" %}
+        <p class="note">
+            Written by AI using the college FAQ.
+            Check important details.
+        </p>
+        {% endif %}
+
+        {% if result.mode == "faq" %}
+        <p class="note">
+            This is the original FAQ information.
+            AI was not used.
+        </p>
+        {% endif %}
+
+        <div class="speech-controls">
+            <button type="button" id="speak-answer">
+                Listen to answer
+            </button>
+
+            <button type="button" id="stop-answer">
+                Stop
+            </button>
+        </div>
+
+        <p id="speech-status" aria-live="polite"></p>
+
+    </section>
     {% endif %}
-    {% if result.mode == "ai" %}
-    <p class="note">Written by AI from the FAQ. Check important details.</p>
-    {% endif %}
-    {% if result.mode == "faq" %}
-    <p class="note">This is the FAQ text itself. AI was not used.</p>
-    {% endif %}
-  </section>
-  {% endif %}
+
 </main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

@@ -1,14 +1,325 @@
-body { font-family: system-ui, sans-serif; background: #eef3f9; margin: 0; }
-main { max-width: 34rem; margin: 2rem auto; padding: 1.5rem; background: #fff;
-       border-radius: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
-h1 { color: #17406b; margin-top: 0; }
-label { display: block; font-weight: 600; margin-bottom: .4rem; }
-input { box-sizing: border-box; width: 100%; padding: .7rem; font-size: 1rem;
-        border: 1px solid #9fb2c8; border-radius: 8px; }
-button { margin-top: .8rem; padding: .7rem 1.6rem; font-size: 1rem; color: #fff;
-         background: #17406b; border: 0; border-radius: 8px; cursor: pointer; }
-.reply { margin-top: 1.2rem; padding: .4rem 1rem; border-left: 5px solid #2f8a5f;
-         background: #e8f5ee; border-radius: 6px; }
-.reply.unknown, .reply.error { border-color: #b7791f; background: #fdf3e0; }
-.source { font-weight: 600; }
-.note { color: #5b6b7b; font-size: .9rem; }
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf5ff, #f5f2ff);
+    color: #26384a;
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+main {
+    max-width: 1100px;
+    margin: 1rem auto;
+    padding: 2.5rem;
+    background: #ffffff;
+    border: 1px solid #dce8f2;
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(35, 73, 105, 0.09);
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+.college-label {
+    color: #245d88;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+}
+
+h1 {
+    color: #17466f;
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 0.7rem;
+}
+
+header > p:last-child {
+    color: #617589;
+    line-height: 1.7;
+}
+
+/* Main layout */
+
+.assistant-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Question form */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    background: #f7fbff;
+    padding: 1.5rem;
+    border: 1px solid #e0edf7;
+    border-radius: 18px;
+}
+
+label {
+    font-weight: 600;
+    color: #29445d;
+    margin-top: 0.5rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #26384a;
+    background: #ffffff;
+    border: 1px solid #bdcede;
+    border-radius: 10px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #4388bd;
+    box-shadow: 0 0 0 3px rgba(67, 136, 189, 0.13);
+}
+
+/* Buttons */
+
+button {
+    margin-top: 0.5rem;
+    padding: 0.85rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #ffffff;
+    background: #245d88;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: #17466f;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background: #9aafc0;
+    cursor: not-allowed;
+}
+
+/* Voice controls */
+
+.voice-controls,
+.speech-controls {
+    margin-top: 0.4rem;
+}
+
+#mic-button,
+#speak-answer {
+    background: #e5f2fb;
+    color: #17466f;
+    border: 1px solid #b8d4e8;
+}
+
+#mic-button:hover,
+#speak-answer:hover {
+    background: #d3e9f7;
+}
+
+#voice-status,
+#speech-status {
+    color: #617589;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+}
+
+/* Cute girl assistant */
+
+.assistant-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: linear-gradient(160deg, #e8f5ff, #f3edff);
+    border: 1px solid #dcebf6;
+    border-radius: 22px;
+    min-height: 390px;
+    overflow: hidden;
+}
+
+.assistant-message {
+    background: #ffffff;
+    color: #245d88;
+    padding: 0.8rem 1.2rem;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(35, 73, 105, 0.08);
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.assistant-message::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 9px solid #ffffff;
+}
+
+/* Mascot image animation */
+
+.campus-mascot {
+    display: block;
+    width: 100%;
+    max-width: 290px;
+    height: 285px;
+    object-fit: contain;
+    animation: mascot-float 3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 8px rgba(35, 73, 105, 0.10));
+}
+
+@keyframes mascot-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.assistant-caption {
+    color: #617589;
+    font-size: 0.85rem;
+    margin: 0.4rem 0 0;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Answer section */
+
+.reply {
+    margin-top: 1.8rem;
+    padding: 1.3rem;
+    border-left: 5px solid #39866b;
+    background: #edf7f1;
+    border-radius: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.reply h2 {
+    color: #245d50;
+    margin-top: 0;
+}
+
+.reply.unknown,
+.reply.error {
+    border-color: #c18a36;
+    background: #fff7e9;
+}
+
+.source {
+    font-weight: 600;
+    color: #315c7b;
+    font-size: 0.92rem;
+}
+
+.note {
+    color: #617589;
+    font-size: 0.9rem;
+}
+
+.question-display {
+    color: #526d83;
+    font-size: 0.94rem;
+}
+
+/* Spoken answer buttons */
+
+.speech-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.speech-controls button {
+    margin-top: 0.4rem;
+}
+
+#stop-answer {
+    color: #7b3e3e;
+    background: #f8eaea;
+    border: 1px solid #e8caca;
+}
+
+#stop-answer:hover {
+    background: #f1dada;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+    body {
+        padding: 1rem;
+    }
+
+    main {
+        margin: 0.5rem auto;
+        padding: 1.3rem;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    .assistant-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .assistant-card {
+        min-height: 320px;
+    }
+
+    .campus-mascot {
+        height: 250px;
+    }
+
+    .speech-controls {
+        flex-direction: column;
+    }
+
+    .speech-controls button {
+        width: 100%;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .campus-mascot {
+        animation: none;
+    }
+
+    button {
+        transition: none;
+    }
+}

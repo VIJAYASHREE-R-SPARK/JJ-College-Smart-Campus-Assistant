@@ -4,29 +4,204 @@ from limiter import Limiter
 
 MAX_LENGTH = 300
 UNKNOWN = "I do not know. Please contact the office."
+
 sections = load_sections()
 limiter = Limiter(limit=10, seconds=60)
 
 
+# Tamil fallback answers for all FAQ sections
+TAMIL_ANSWERS = {
+    "Departments":
+        "எங்கள் கல்லூரியில் தகவல் தொழில்நுட்பம், கணினி அறிவியல், "
+        "செயற்கை நுண்ணறிவு மற்றும் தரவு அறிவியல், சைபர் பாதுகாப்பு, "
+        "மின்சாரம் மற்றும் மின்னணுவியல், மின்னணுவியல் மற்றும் தகவல் தொடர்பு, "
+        "இயந்திரவியல், குடிமைப் பொறியியல் மற்றும் வானூர்திப் பொறியியல் "
+        "என ஒன்பது துறைகள் உள்ளன.",
+
+    "First Year Block":
+        "முதலாம் ஆண்டு மாணவர்களுக்கான தனி கட்டிடத்தின் பெயர் "
+        "அப்துல் கலாம் பிளாக்.",
+
+    "Computing Department Block":
+        "RKB பிளாக் கணினித் துறைகளுக்கான கட்டிடமாகும். "
+        "இதில் IT, CSE, AIDS மற்றும் சைபர் பாதுகாப்புத் துறைகள் உள்ளன.",
+
+    "Core Department Block":
+        "நிர்வாகக் கட்டிடம் முக்கியத் துறைகளுக்கான கட்டிடமாகும். "
+        "இதில் இயந்திரவியல், EEE, ECE, சிவில் மற்றும் ஏரோநாட்டிக்கல் "
+        "துறைகள் உள்ளன.",
+
+    "College Offices":
+        "முதல்வர் அலுவலகம், வேலைவாய்ப்பு மையம், வரவேற்பு மற்றும் "
+        "தலைவர் அலுவலகம் ஆகியவை நிர்வாகக் கட்டிடத்தின் தரைத்தளத்தில் உள்ளன.",
+
+    "Examination Cell":
+        "தேர்வுப் பிரிவு நிர்வாகக் கட்டிடத்தின் முதல் தளத்தில் அமைந்துள்ளது.",
+
+    "Library Location and Timings":
+        "நூலகம் நிர்வாகக் கட்டிடத்தின் தரைத்தளத்தில் அமைந்துள்ளது. "
+        "திங்கள் முதல் சனிக்கிழமை வரை காலை 8:30 மணி முதல் மாலை 6 மணி வரை "
+        "திறந்திருக்கும். ஞாயிற்றுக்கிழமைகளிலும் பொது விடுமுறை நாட்களிலும் "
+        "மூடப்பட்டிருக்கும்.",
+
+    "Library Fines":
+        "புத்தகத்தைத் தாமதமாகத் திருப்பிக் கொடுத்தால் ஒரு நாளுக்கு "
+        "2 ரூபாய் அபராதம் விதிக்கப்படும். தொலைந்த புத்தகத்தை மாற்றிக் "
+        "கொடுக்க வேண்டும் அல்லது அதன் பட்டியலிடப்பட்ட விலையைச் செலுத்த வேண்டும்.",
+
+    "Exam Hall Ticket":
+        "தேர்வுக்கு ஒரு வாரத்திற்கு முன்பு மாணவர் இணையதளத்தில் "
+        "ஹால் டிக்கெட்டைப் பதிவிறக்கம் செய்ய வேண்டும். அச்சிடப்பட்ட "
+        "ஹால் டிக்கெட் மற்றும் கல்லூரி அடையாள அட்டையைக் கொண்டுவர வேண்டும்.",
+
+    "Attendance Rule":
+        "ஒவ்வொரு பாடத்திலும் பருவத் தேர்வு எழுத குறைந்தது "
+        "75 சதவீத வருகைப்பதிவு அவசியம்.",
+
+    "Bus Pass":
+        "பேருந்து அனுமதிச் சீட்டிற்கு போக்குவரத்து அலுவலகத்தில் "
+        "கட்டண ரசீது மற்றும் ஒரு புகைப்படத்துடன் விண்ணப்பிக்க வேண்டும். "
+        "புதிய அனுமதிச் சீட்டு கிடைக்க மூன்று வேலை நாட்கள் ஆகும்.",
+
+    "Hostel Rules":
+        "விடுதி நுழைவாயில்கள் இரவு 8:30 மணிக்கு மூடப்படும். "
+        "வார இறுதி நாட்களில் மாலை 4 மணி முதல் 6 மணி வரை "
+        "பார்வையாளர்கள் அறையில் மாணவர்களைச் சந்திக்கலாம்.",
+
+    "Bonafide Certificate":
+        "போனஃபைடு சான்றிதழைக் கல்லூரி அலுவலகத்தில் கோரலாம். "
+        "இரண்டு வேலை நாட்களில் சான்றிதழ் தயாராகிவிடும்.",
+
+    "Fee Payment":
+        "பருவக் கட்டணத்தை மாணவர் இணையதளம் அல்லது கணக்குப் "
+        "பிரிவில் செலுத்தலாம். ரசீதைப் பாதுகாப்பாக வைத்திருக்கவும். "
+        "கடைசி தேதியை கணக்குப் பிரிவில் கேட்டுத் தெரிந்துகொள்ளவும்.",
+
+    "Drone Lab":
+        "ட்ரோன் ஆய்வகம் தரைத்தளத்தில் அமைந்துள்ளது. "
+        "மாணவர்கள் ட்ரோன் தொழில்நுட்பத்தைக் கற்றுக்கொள்ளவும் "
+        "மெய்நிகர் பயிற்சி அமர்வுகளில் பங்கேற்கவும் முடியும். "
+        "விவசாயம், புகைப்படம் எடுத்தல், நில அளவீடு மற்றும் கண்காணிப்பு "
+        "போன்ற துறைகளில் ட்ரோன்கள் பயன்படுகின்றன.",
+
+    "Robotics Lab":
+        "ரோபோட்டிக்ஸ் ஆய்வகம் தரைத்தளத்தில் அமைந்துள்ளது. "
+        "அங்கு KUKA தொழில்துறை ரோபோ உள்ளது. மாணவர்கள் ரோபோட்டிக்ஸ், "
+        "தொழில்துறை தானியக்கம் மற்றும் ரோபோக்களின் பயன்பாடுகளைக் கற்கலாம்.",
+
+    "Placement Training":
+        "மாணவர்கள் தங்களின் பயிற்சித் தேவைகளுக்கு ஏற்ப குழுக்களாகப் "
+        "பிரிக்கப்படுகிறார்கள். அனுபவமுள்ள ஆசிரியர்கள் வேலைவாய்ப்புப் "
+        "பயிற்சி வழங்குகிறார்கள். நிறுவனங்களின் ஆட்சேர்ப்புக்காக "
+        "மாணவர்கள் தயார்படுத்தப்படுகிறார்கள்.",
+
+    "Placement Companies":
+        "Amazon, Google, Microsoft, HCL மற்றும் TCS போன்ற நிறுவனங்களில் "
+        "வேலைவாய்ப்பு பெறுவதற்காக மாணவர்கள் தயார்படுத்தப்படுகிறார்கள்.",
+
+    "Design to Product Lab (D2P Lab)":
+        "Design to Product Lab (D2P Lab) தரைத்தளத்தில் அமைந்துள்ளது. "
+        "மாணவர்கள் புதிய திட்டங்களை உருவாக்கி தங்களின் யோசனைகளை "
+        "செயல்முறை உருவாக்கங்களாக மாற்றுகிறார்கள். மனித உருவ ரோபோக்கள் "
+        "போன்ற பொறியியல் திட்டங்களிலும் பணியாற்றுகிறார்கள்.",
+
+    "Cafeteria and Canteen":
+        "கல்லூரி வளாகத்தில் மாணவர்களுக்காக உணவகமும் சிற்றுண்டிச்சாலையும் "
+        "உள்ளன. அங்கு உணவு, சிற்றுண்டி, பழச்சாறுகள், சாக்லேட்டுகள் "
+        "மற்றும் பிற சிற்றுண்டிப் பொருட்களை வாங்கலாம்.",
+
+    "Gym Facilities":
+        "விடுதி மாணவர்களுக்காக கல்லூரியில் உடற்பயிற்சிக் கூட வசதி உள்ளது. "
+        "அதில் பல்வேறு உடற்பயிற்சி உபகரணங்கள் உள்ளன. "
+        "இந்த வசதி எப்போதும் கிடைக்கும் என்று FAQ குறிப்பிடுகிறது.",
+
+    "College Working Hours":
+        "கல்லூரி காலை 9:15 மணிக்குத் தொடங்கி மாலை 5 மணிக்கு முடிவடைகிறது. "
+        "இந்த நேரத்தில் இரண்டு சிறிய இடைவேளைகளும் ஒரு மதிய உணவு "
+        "இடைவேளையும் உள்ளன.",
+
+    "College Bus Facilities":
+        "மாணவர்களின் வசதிக்காக கல்லூரி பல்வேறு வழித்தடங்களில் "
+        "பேருந்து வசதிகளை வழங்குகிறது. மாணவர்கள் கிடைக்கக்கூடிய "
+        "வழித்தடங்களைப் பயன்படுத்திப் பயணம் செய்யலாம்.",
+}
+
+
 def reply(ok, answer, mode, source=""):
-    return {"ok": ok, "answer": answer, "mode": mode, "source": source}
+    return {
+        "ok": ok,
+        "answer": answer,
+        "mode": mode,
+        "source": source,
+    }
 
 
-def answer_question(question):
+def answer_question(question, language="en"):
     question = question.strip()
+
+    if language not in ("en", "ta"):
+        language = "en"
+
+    # Validate empty questions
     if not question:
-        return reply(False, "Please type a question.", "error")
+        message = (
+            "தயவுசெய்து ஒரு கேள்வியை உள்ளிடவும்."
+            if language == "ta"
+            else "Please type a question."
+        )
+        return reply(False, message, "error")
+
+    # Validate question length
     if len(question) > MAX_LENGTH:
-        return reply(False, "Please keep it under 300 letters.", "error")
+        message = (
+            "தயவுசெய்து 300 எழுத்துகளுக்குள் கேள்வியை உள்ளிடவும்."
+            if language == "ta"
+            else "Please keep it under 300 letters."
+        )
+        return reply(False, message, "error")
 
+    # Search the FAQ
     section = search(question, sections)
+
     if section is None:
+        message = (
+            "எனக்குத் தெரியவில்லை. தயவுசெய்து கல்லூரி அலுவலகத்தைத் தொடர்பு கொள்ளவும்."
+            if language == "ta"
+            else UNKNOWN
+        )
+        return reply(True, message, "unknown")
+
+    # Ask AI in the selected language
+    if limiter.allow():
+        if language == "ta":
+            text = ask_model(question, section, language="ta")
+        else:
+            text = ask_model(question, section)
+    else:
+        text = None
+
+    # If AI is unavailable, use the FAQ fallback
+    if text is None:
+        if language == "ta":
+            answer = TAMIL_ANSWERS.get(
+                section["title"],
+                "இந்தத் தகவலுக்கான தமிழ் பதில் தற்போது கிடைக்கவில்லை."
+            )
+        else:
+            answer = section["text"]
+
+        return reply(True, answer, "faq", section["title"])
+
+    # If AI returns UNKNOWN
+    if "UNKNOWN" in text:
+        if language == "ta":
+            answer = TAMIL_ANSWERS.get(
+                section["title"],
+                "இந்தத் தகவலுக்கான தமிழ் பதில் தற்போது கிடைக்கவில்லை."
+            )
+            return reply(True, answer, "faq", section["title"])
+
         return reply(True, UNKNOWN, "unknown")
 
-    # Over the limit, or AI not available: show the FAQ text itself
-    text = ask_model(question, section) if limiter.allow() else None
-    if text is None:
-        return reply(True, section["text"], "faq", section["title"])
-    if "UNKNOWN" in text:
-        return reply(True, UNKNOWN, "unknown")
+    # Return the AI-generated answer
     return reply(True, text, "ai", section["title"])

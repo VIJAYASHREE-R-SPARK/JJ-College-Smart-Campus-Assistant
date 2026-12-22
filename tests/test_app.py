@@ -110,3 +110,31 @@ def test_drone_lab_question(client):
     data = ask(client, "Where is the Drone Lab?").get_json()
     assert data["source"] == "Drone Lab"
     assert data["mode"] == "faq"
+
+
+def test_tamil_fallback_answer_without_ai(client):
+    data = client.post(
+        "/api/ask",
+        json={
+            "question": "நூலகம் எங்கே உள்ளது?",
+            "language": "ta",
+        },
+    ).get_json()
+
+    assert data["mode"] == "faq"
+    assert data["source"] == "Library Location and Timings"
+    assert "நூலகம்" in data["answer"]
+
+
+def test_tamil_hostel_fallback_without_ai(client):
+    data = client.post(
+        "/api/ask",
+        json={
+            "question": "விடுதி நேரம் என்ன?",
+            "language": "ta",
+        },
+    ).get_json()
+
+    assert data["mode"] == "faq"
+    assert data["source"] == "Hostel Rules"
+    assert "விடுதி" in data["answer"]
