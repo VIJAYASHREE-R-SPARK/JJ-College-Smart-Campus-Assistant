@@ -27,6 +27,9 @@ https://jj-college-smart-campus-assistant.onrender.com/
 - Provides a Flask web interface.
 - Includes a separate command-line chatbot.
 - Provides a health-check endpoint.
+- Supports English and Tamil questions and answers.
+- Provides voice input using browser speech recognition.
+- Offers optional spoken answers with Play and Stop controls.
 
 ## How It Works
 
@@ -167,7 +170,7 @@ python -m pytest -q
 
 Latest verified result:
 
-**22 tests passed.**
+**30 tests passed.**
 
 The tests cover FAQ searching, API responses, input validation, AI fallback, unknown questions and request limits.
 
