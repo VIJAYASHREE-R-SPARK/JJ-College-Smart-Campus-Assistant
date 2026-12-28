@@ -219,5 +219,11 @@ def answer_question(question, language="en"):
 
         return reply(True, UNKNOWN, "unknown")
 
-    # Return the AI-generated answer
+    # Remove internal FAQ and question tags from AI output
+    for tag in ("<faq>", "</faq>", "<question>", "</question>"):
+        text = text.replace(tag, "")
+
+    text = text.strip()
+
+    # Return the cleaned AI-generated answer
     return reply(True, text, "ai", section["title"])
