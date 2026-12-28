@@ -154,9 +154,10 @@ def words(text):
         if word in SKIP:
             continue
 
-        if len(word) > 3 and word.endswith("s"):
+        if word == "faculties":
+            word = "faculty"
+        elif len(word) > 3 and word.endswith("s"):
             word = word[:-1]
-
         found.add(word)
 
     for tamil, english in TAMIL_WORDS.items():
@@ -190,6 +191,11 @@ def search(question, sections, minimum=2):
         in_text = len(asked & words(section["text"]))
 
         score = 2 * in_title + in_text
+
+# Prioritize IT faculty questions
+        if section["title"] == "Information Technology Department Faculty":
+            if asked & {"faculty", "sathishkumar", "hod", "teacher"}:
+                score += 10
 
 # Prioritize general college information questions
         if section["title"] == "General College Information":
