@@ -101,3 +101,28 @@ In between that time they have 2 short breaks and and lunch break.
 ## College Bus Facilities
 The college provides multiple bus facilities with different routes for students' convenience.
 Students can use the college bus services to travel through the available routes.
+
+## Information Technology Department Faculty
+
+The Information Technology (IT) Department is headed by Sathishkumar.
+
+The department has ten faculty members:
+Rajeshwari, Jayasathya, Rajaprabhu, Karthik Kumar,
+Maria Sampoorna, Vidhya, Sindhuja, Ravi,
+Saravanan and Sarojadevi.
+
+The total number of faculty members in the IT Department is 10.
+
+## General College Information
+
+JJ College of Engineering and Technology is located at
+Ammapettai, Poolangulathupatti Post, Trichy - 9.
+
+The college contact number is 9842811776.
+Students can contact the college using this phone number.
+
+The college has well-educated faculty members and laboratories
+equipped with instruments to support students' learning and practical education.
+
+The general college facilities include qualified faculty members
+and equipped laboratories for practical learning.

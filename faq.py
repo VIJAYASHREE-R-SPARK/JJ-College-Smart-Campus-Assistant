@@ -25,6 +25,33 @@ TAMIL_WORDS = {
     "நிர்வாகம்": "admin",
     "நிர்வாக கட்டிடம்": "admin block",
     "கட்டிடம்": "block",
+       
+   # Information Technology Department Faculty
+    "ஐடி": "information technology",
+    "ஐ.டி": "information technology",
+    "தகவல் தொழில்நுட்பம்": "information technology",
+    "ஆசிரியர்": "faculty",
+    "ஆசிரியர்கள்": "faculty",
+    "பேராசிரியர்": "faculty",
+    "பேராசிரியர்கள்": "faculty",
+    "துறை தலைவர்": "sathishkumar",
+    "சதீஷ்குமார்": "sathishkumar",
+
+    # General College Information
+    "கல்லூரி எங்கு": "location",
+    "கல்லூரி முகவரி": "address",
+    "அமைந்துள்ளது": "located",
+    "இடம்": "location",
+    "தொலைபேசி எண்": "contact number",
+    "தொடர்பு எண்": "contact number",
+    "கல்லூரி எண்": "contact number",
+    "ஆய்வக வசதி": "laboratories",
+    "ஆய்வகங்கள்": "laboratorie",
+    "ஆய்வக கருவிகள்": "instruments",
+    "ஆசிரியர் வசதி": "faculty",
+    "வசதிகள்": "facilitie",
+    "கல்லூரி வசதிகள்": "facilitie",
+    "ஆய்வக வசதிகள்": "laboratorie",
 
     # College offices
     "முதல்வர்": "principal",
@@ -163,6 +190,15 @@ def search(question, sections, minimum=2):
         in_text = len(asked & words(section["text"]))
 
         score = 2 * in_title + in_text
+
+# Prioritize general college information questions
+        if section["title"] == "General College Information":
+            if asked & {
+                "location", "located", "address",
+                "contact", "number", "facilitie",
+                "laboratorie", "instrument"
+            }:
+                score += 5
 
 # Give a stronger score to specific Tamil phrases
         if "பேருந்து வசதி" in question:
